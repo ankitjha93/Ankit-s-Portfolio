@@ -2,7 +2,6 @@ import Navbar from "./components/Navbar/Navbar.jsx";
 import About from "./components/About/About.jsx";
 import Skills from "./components/Skills/Skills.jsx";
 import Experience from "./components/Experience/Experience.jsx";
-import WhyHireMe from "./components/WhyHireMe/WhyHireMe.jsx";
 import Work from "./components/Work/Work.jsx";
 import CodingStats from "./components/CodingStats/CodingStats.jsx";
 import Achievements from "./components/Achievements/Achievements.jsx";
@@ -34,7 +33,6 @@ const App = () => {
         <About />
         <Skills />
         <Experience />
-        <WhyHireMe />
         <Work />
         <CodingStats />
         <Achievements />

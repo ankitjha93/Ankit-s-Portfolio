@@ -20,7 +20,6 @@ const Navbar = () => {
         "about",
         "skills",
         "experience",
-        "why-hire-me",
         "work",
         "coding-stats",
         "achievements",

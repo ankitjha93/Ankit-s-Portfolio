@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Tilt from "react-parallax-tilt";
 import { SiLeetcode, SiGithub, SiGeeksforgeeks } from "react-icons/si";
-import { FiCode, FiGitCommit, FiAward, FiExternalLink, FiCheckCircle } from "react-icons/fi";
+import { FiExternalLink } from "react-icons/fi";
 import { personalInfo } from "../../constants.js";
 
 // Card with dynamic mouse spotlight glow
@@ -56,30 +56,6 @@ const CodingStats = () => {
         <p className="text-gray-400 mt-4 text-lg font-semibold max-w-2xl mx-auto">
           Quantifiable problem-solving milestones and code activity across competitive programming platforms
         </p>
-      </div>
-
-      {/* Top 4 KPI Metrics */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-        <div className="bg-[#0f0c29]/80 border border-purple-500/20 hover:border-purple-400/40 rounded-2xl p-5 text-center shadow-lg transition-transform hover:-translate-y-1">
-          <FiCode className="text-2xl text-purple-400 mx-auto mb-2" />
-          <div className="text-3xl font-extrabold text-white">300+</div>
-          <div className="text-xs text-gray-400 mt-1 uppercase tracking-wider">DSA Solved</div>
-        </div>
-        <div className="bg-[#0f0c29]/80 border border-purple-500/20 hover:border-pink-400/40 rounded-2xl p-5 text-center shadow-lg transition-transform hover:-translate-y-1">
-          <FiGitCommit className="text-2xl text-pink-400 mx-auto mb-2" />
-          <div className="text-3xl font-extrabold text-white">20+</div>
-          <div className="text-xs text-gray-400 mt-1 uppercase tracking-wider">Git Repos</div>
-        </div>
-        <div className="bg-[#0f0c29]/80 border border-purple-500/20 hover:border-yellow-400/40 rounded-2xl p-5 text-center shadow-lg transition-transform hover:-translate-y-1">
-          <FiAward className="text-2xl text-yellow-400 mx-auto mb-2" />
-          <div className="text-3xl font-extrabold text-white">8.78</div>
-          <div className="text-xs text-gray-400 mt-1 uppercase tracking-wider">B.Tech CGPA</div>
-        </div>
-        <div className="bg-[#0f0c29]/80 border border-purple-500/20 hover:border-emerald-400/40 rounded-2xl p-5 text-center shadow-lg transition-transform hover:-translate-y-1">
-          <FiCheckCircle className="text-2xl text-emerald-400 mx-auto mb-2" />
-          <div className="text-3xl font-extrabold text-white">100%</div>
-          <div className="text-xs text-gray-400 mt-1 uppercase tracking-wider">Consistency</div>
-        </div>
       </div>
 
       {/* Main Showcase Cards Grid */}

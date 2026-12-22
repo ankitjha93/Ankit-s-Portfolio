@@ -11,7 +11,6 @@ import {
   FiAward,
   FiBookOpen,
   FiUser,
-  FiZap,
   FiCheck,
 } from "react-icons/fi";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
@@ -50,17 +49,9 @@ const CommandPalette = () => {
       id: "nav-experience",
       category: "Navigation",
       title: "Experience & Leadership",
-      subtitle: "GBJ Buzz (Team Lead), Bluestock & CodSoft",
+      subtitle: "GBJ Buzz (Team Lead) & Bluestock Fintech",
       icon: <FiBriefcase className="text-blue-400" />,
       run: () => scrollToSection("experience"),
-    },
-    {
-      id: "nav-why-hire-me",
-      category: "Navigation",
-      title: "Why Hire Me (Bento Grid)",
-      subtitle: "Core architectural values and value proposition",
-      icon: <FiZap className="text-amber-400" />,
-      run: () => scrollToSection("why-hire-me"),
     },
     {
       id: "nav-projects",

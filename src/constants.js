@@ -29,7 +29,6 @@ import cLogo from './assets/tech_logo/c.png';
 // Company / Experience Logo's
 import gbjbuzzLogo from './assets/company_logo/gbjbuzz_logo.png';
 import bluestockLogo from './assets/company_logo/bluestock_logo.png';
-import codsoftLogo from './assets/company_logo/codsoft_logo.png';
 
 // Education Logo's
 import choukseyLogo from './assets/education_logo/chouksey_logo.png';
@@ -189,31 +188,6 @@ export const experiences = [
       "Performance Tuning",
     ],
   },
-  {
-    id: 2,
-    img: codsoftLogo,
-    role: "Web Developer Intern",
-    company: "CodSoft",
-    location: "Kolkata, West Bengal",
-    date: "Feb 2024 – Mar 2024",
-    isCurrent: false,
-    badge: "Web Development",
-    desc: "Developed a responsive landing page with optimized layout and visuals, improving UI/UX using HTML5, CSS3, and JavaScript. Built a functional calculator with interactive UI, implementing core JavaScript logic for real-time calculations. Designed and deployed a personal portfolio website, showcasing projects and skills using React.js and Tailwind CSS.",
-    bullets: [
-      "Developed responsive landing pages with optimized visuals and layout using HTML5, CSS3, and modern JavaScript.",
-      "Built interactive web applications including a computational tool implementing custom JavaScript logic.",
-      "Designed and deployed responsive web solutions with cross-browser compatibility using React.js & Tailwind CSS.",
-    ],
-    skills: [
-      "HTML5",
-      "CSS3",
-      "JavaScript",
-      "React.js",
-      "Tailwind CSS",
-      "Responsive Design",
-      "UI/UX",
-    ],
-  },
 ];
 
 export const projects = [
@@ -335,25 +309,6 @@ export const education = [
       { subject: "Physics", score: "89/100" },
       { subject: "English", score: "86/100" },
       { subject: "Chemistry", score: "83/100" },
-    ],
-  },
-  {
-    id: 2,
-    img: bharatmataLogo,
-    school: "Bharat Mata English Medium Higher Secondary School",
-    location: "Bilaspur, Chhattisgarh, India",
-    date: "2018 – 2019",
-    grade: "Percentage: 80.5% (First Division)",
-    degree: "Secondary School Certificate (Class X - CGBSE)",
-    desc: "Passed Class 10th in First Division (80.5%), earning 4 subject distinctions in Sanskrit, English, Mathematics, and Science.",
-    specialHighlight: "4 Subject Distinctions • Top Marks in Sanskrit & English",
-    scores: [
-      { subject: "Sanskrit", score: "93/100", highlight: true },
-      { subject: "English", score: "84/100" },
-      { subject: "Mathematics", score: "82/100" },
-      { subject: "Science", score: "81/100" },
-      { subject: "Hindi", score: "73/100" },
-      { subject: "Social Sci", score: "70/100" },
     ],
   },
 ];
