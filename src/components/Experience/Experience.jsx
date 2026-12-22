@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import Tilt from "react-parallax-tilt";
-import { FiBriefcase, FiMapPin, FiCalendar, FiCheckCircle } from "react-icons/fi";
+import { FiBriefcase, FiMapPin, FiCalendar } from "react-icons/fi";
 import { experiences } from "../../constants.js";
 
 // Card with dynamic mouse spotlight glow

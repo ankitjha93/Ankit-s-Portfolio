@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -11,32 +11,61 @@ const Contact = () => {
   const form = useRef();
   const [isSending, setIsSending] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [lastSentAt, setLastSentAt] = useState(0);
 
-  const copyEmailToClipboard = () => {
-    navigator.clipboard.writeText(personalInfo.email);
-    setCopiedEmail(true);
-    toast.success("Email copied to clipboard! 📋", {
-      position: "bottom-right",
-      autoClose: 2000,
-      theme: "dark",
-    });
-    setTimeout(() => setCopiedEmail(false), 2500);
+  const copyEmailToClipboard = async () => {
+    try {
+      await navigator.clipboard.writeText(personalInfo.email);
+      setCopiedEmail(true);
+      toast.success("Email copied to clipboard! 📋", {
+        position: "bottom-right",
+        autoClose: 2000,
+        theme: "dark",
+      });
+      setTimeout(() => setCopiedEmail(false), 2500);
+    } catch {
+      toast.error("Unable to copy email automatically.", {
+        position: "bottom-right",
+        autoClose: 2500,
+        theme: "dark",
+      });
+    }
   };
 
   const sendEmail = (e) => {
     e.preventDefault();
+
+    // Honeypot check: reject automated bot submissions silently
+    const formData = new FormData(form.current);
+    if (formData.get("website")) {
+      form.current.reset();
+      return;
+    }
+
+    // Client-side rate-limit cooldown (30 seconds)
+    const now = Date.now();
+    if (now - lastSentAt < 30000) {
+      const remaining = Math.ceil((30000 - (now - lastSentAt)) / 1000);
+      toast.warning(`Please wait ${remaining}s before sending another message.`, {
+        position: "top-right",
+        autoClose: 3000,
+        theme: "dark",
+      });
+      return;
+    }
+
     setIsSending(true);
 
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_buk8qo9";
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_nm0vso5";
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "tj7ZCWjw8A6nc_z5w";
+
     emailjs
-      .sendForm(
-        "service_buk8qo9", // Your EmailJS Service ID
-        "template_nm0vso5", // Your EmailJS Template ID
-        form.current,
-        "tj7ZCWjw8A6nc_z5w" // Your EmailJS Public Key
-      )
+      .sendForm(serviceId, templateId, form.current, publicKey)
       .then(
         () => {
           setIsSending(false);
+          setLastSentAt(Date.now());
           form.current.reset();
           toast.success("Message sent successfully! 🚀", {
             position: "top-right",
@@ -48,9 +77,8 @@ const Contact = () => {
             theme: "dark",
           });
         },
-        (error) => {
+        () => {
           setIsSending(false);
-          console.error("Error sending message:", error);
           toast.error("Failed to send message. Please try again.", {
             position: "top-right",
             autoClose: 3500,
@@ -200,6 +228,15 @@ const Contact = () => {
           </div>
 
           <form ref={form} onSubmit={sendEmail} className="flex flex-col space-y-4">
+            {/* Honeypot field for bot deterrence */}
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
             <div>
               <label className="block text-xs font-semibold text-gray-300 mb-1.5 uppercase tracking-wider">
                 Your Email <span className="text-pink-500">*</span>
@@ -207,6 +244,7 @@ const Contact = () => {
               <input
                 type="email"
                 name="user_email"
+                maxLength={120}
                 placeholder="name@example.com"
                 required
                 className="w-full p-3.5 rounded-xl bg-[#0c091f] text-white border border-gray-700 focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all text-sm"
@@ -221,6 +259,7 @@ const Contact = () => {
                 <input
                   type="text"
                   name="user_name"
+                  maxLength={80}
                   placeholder="John Doe"
                   required
                   className="w-full p-3.5 rounded-xl bg-[#0c091f] text-white border border-gray-700 focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all text-sm"
@@ -233,6 +272,7 @@ const Contact = () => {
                 <input
                   type="text"
                   name="subject"
+                  maxLength={150}
                   placeholder="Project Collaboration / Job Inquiry"
                   required
                   className="w-full p-3.5 rounded-xl bg-[#0c091f] text-white border border-gray-700 focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all text-sm"
@@ -246,6 +286,7 @@ const Contact = () => {
               </label>
               <textarea
                 name="message"
+                maxLength={2000}
                 placeholder="Write your message or inquiry here..."
                 rows="5"
                 required

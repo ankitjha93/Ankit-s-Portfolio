@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Tilt from "react-parallax-tilt";
 import profileImage from "../../assets/ankitphoto.jpeg";
 import { personalInfo } from "../../constants.js";
@@ -8,8 +8,6 @@ import {
   FiMail,
   FiBriefcase,
   FiAward,
-  FiCode,
-  FiCheckCircle,
 } from "react-icons/fi";
 import { FaLinkedin } from "react-icons/fa";
 import { SiGithub, SiLeetcode } from "react-icons/si";
@@ -51,8 +49,10 @@ const TypingEffect = ({
           setDisplayText(currentFullText.slice(0, displayText.length - 1));
         }, eraseSpeed);
       } else {
-        setIsDeleting(false);
-        setTextIndex((prev) => (prev + 1) % text.length);
+        timer = setTimeout(() => {
+          setIsDeleting(false);
+          setTextIndex((prev) => (prev + 1) % text.length);
+        }, 0);
       }
     }
 

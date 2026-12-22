@@ -1,4 +1,3 @@
-import React from "react";
 import { FaGithub, FaLinkedin, FaHeart } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
 import { FiMail } from "react-icons/fi";

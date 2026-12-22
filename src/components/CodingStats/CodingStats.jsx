@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import Tilt from "react-parallax-tilt";
 import { SiLeetcode, SiGithub, SiGeeksforgeeks } from "react-icons/si";
 import { FiCode, FiGitCommit, FiAward, FiExternalLink, FiCheckCircle } from "react-icons/fi";
@@ -40,6 +40,8 @@ const SpotlightCard = ({ children, className = "" }) => {
 };
 
 const CodingStats = () => {
+  const [chartError, setChartError] = useState(false);
+
   return (
     <section
       id="coding-stats"
@@ -268,12 +270,28 @@ const CodingStats = () => {
 
         {/* Heatmap Image Container with responsive scroll */}
         <div className="overflow-x-auto pb-2 rounded-xl bg-[#080516] p-4 border border-purple-500/15">
-          <img
-            src="https://ghchart.rshah.org/8245ec/ankitjha93"
-            alt="Ankit Jha's GitHub Contribution Chart"
-            className="min-w-[650px] w-full h-auto mx-auto"
-            loading="lazy"
-          />
+          {!chartError ? (
+            <img
+              src="https://ghchart.rshah.org/8245ec/ankitjha93"
+              alt="Ankit Jha's GitHub Contribution Chart"
+              className="min-w-[650px] w-full h-auto mx-auto"
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              onError={() => setChartError(true)}
+            />
+          ) : (
+            <div className="py-8 text-center text-sm text-gray-400">
+              GitHub contribution chart is temporarily unavailable.{" "}
+              <a
+                href={personalInfo.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-purple-400 hover:underline font-semibold"
+              >
+                View directly on GitHub →
+              </a>
+            </div>
+          )}
         </div>
 
         <div className="mt-4 flex flex-wrap items-center justify-between text-xs text-gray-400 gap-2">

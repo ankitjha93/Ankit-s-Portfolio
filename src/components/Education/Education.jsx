@@ -1,4 +1,3 @@
-import React from "react";
 import { FaGraduationCap, FaAward } from "react-icons/fa";
 import { education } from "../../constants.js";
 

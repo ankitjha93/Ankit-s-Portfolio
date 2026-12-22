@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Tilt from "react-parallax-tilt";
 import { FaGithub, FaEye } from "react-icons/fa";
 import { FiExternalLink, FiX } from "react-icons/fi";
@@ -52,20 +52,20 @@ const Work = () => {
     setSelectedProject(null);
   };
 
-  // Close modal on Escape key press
+  // Close modal on Escape key press & preserve previous body overflow
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === "Escape") {
         handleCloseModal();
       }
     };
-    if (selectedProject) {
-      window.addEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "hidden";
-    }
+    if (!selectedProject) return;
+    const prevOverflow = document.body.style.overflow;
+    window.addEventListener("keydown", handleKeyDown);
+    document.body.style.overflow = "hidden";
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = prevOverflow;
     };
   }, [selectedProject]);
 

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import Tilt from "react-parallax-tilt";
 import { FaTrophy, FaAward, FaCertificate } from "react-icons/fa";
 import { FiExternalLink, FiCheckCircle } from "react-icons/fi";

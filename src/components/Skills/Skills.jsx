@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { SkillsInfo } from "../../constants.js";
 import Tilt from "react-parallax-tilt";
 import {
@@ -13,7 +13,6 @@ import {
   FiShield,
   FiZap,
   FiDatabase,
-  FiLayout,
 } from "react-icons/fi";
 import { SiDocker, SiRedis, SiPrisma, SiNx } from "react-icons/si";
 

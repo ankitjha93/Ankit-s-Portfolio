@@ -1,14 +1,9 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import Tilt from "react-parallax-tilt";
 import {
-  FiZap,
   FiShield,
   FiServer,
-  FiCode,
-  FiLayers,
-  FiCheckCircle,
   FiTrendingUp,
-  FiCpu,
 } from "react-icons/fi";
 import { SiLeetcode } from "react-icons/si";
 

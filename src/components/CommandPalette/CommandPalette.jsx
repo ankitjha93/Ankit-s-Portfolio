@@ -1,11 +1,10 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   FiSearch,
   FiX,
   FiDownload,
   FiMail,
   FiPhone,
-  FiExternalLink,
   FiArrowUp,
   FiCode,
   FiBriefcase,
@@ -112,7 +111,7 @@ const CommandPalette = () => {
       title: "Download Resume / CV",
       subtitle: "Open official resume in Google Drive",
       icon: <FiDownload className="text-purple-400" />,
-      run: () => window.open(resumeUrl, "_blank"),
+      run: () => window.open(resumeUrl, "_blank", "noopener,noreferrer"),
     },
     {
       id: "act-email",
@@ -146,7 +145,7 @@ const CommandPalette = () => {
       title: "GitHub Profile",
       subtitle: "github.com/ankitjha93 (Repositories & Commits)",
       icon: <FaGithub className="text-gray-200" />,
-      run: () => window.open(personalInfo.github, "_blank"),
+      run: () => window.open(personalInfo.github, "_blank", "noopener,noreferrer"),
     },
     {
       id: "ext-linkedin",
@@ -154,7 +153,7 @@ const CommandPalette = () => {
       title: "LinkedIn Profile",
       subtitle: "linkedin.com/in/ankit-jha-93- (Professional Network)",
       icon: <FaLinkedin className="text-blue-400" />,
-      run: () => window.open(personalInfo.linkedin, "_blank"),
+      run: () => window.open(personalInfo.linkedin, "_blank", "noopener,noreferrer"),
     },
     {
       id: "ext-leetcode",
@@ -162,7 +161,7 @@ const CommandPalette = () => {
       title: "LeetCode Profile",
       subtitle: "leetcode.com/u/ankitjha93 (300+ DSA Solutions)",
       icon: <SiLeetcode className="text-amber-400" />,
-      run: () => window.open(personalInfo.leetcode, "_blank"),
+      run: () => window.open(personalInfo.leetcode, "_blank", "noopener,noreferrer"),
     },
   ];
 
@@ -178,10 +177,25 @@ const CommandPalette = () => {
   };
 
   // Helper: copy text with feedback
-  const copyText = (text, feedback) => {
-    navigator.clipboard.writeText(text);
-    setCopiedItem(feedback);
-    setTimeout(() => setCopiedItem(null), 2500);
+  const copyText = async (text, feedback) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedItem(feedback);
+      setTimeout(() => setCopiedItem(null), 2500);
+    } catch {
+      setCopiedItem("Clipboard unavailable");
+      setTimeout(() => setCopiedItem(null), 2500);
+    }
+  };
+
+  const openPalette = () => {
+    setQuery("");
+    setSelectedIndex(0);
+    setIsOpen(true);
+  };
+
+  const closePalette = () => {
+    setIsOpen(false);
   };
 
   // Filter actions based on search
@@ -200,7 +214,13 @@ const CommandPalette = () => {
     const handleKeyDown = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setIsOpen((prev) => !prev);
+        setIsOpen((prev) => {
+          if (!prev) {
+            setQuery("");
+            setSelectedIndex(0);
+          }
+          return !prev;
+        });
       } else if (e.key === "Escape") {
         setIsOpen(false);
       }
@@ -210,16 +230,16 @@ const CommandPalette = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  // Focus input when opened
+  // Focus input & preserve previous body overflow when opened
   useEffect(() => {
-    if (isOpen) {
-      setQuery("");
-      setSelectedIndex(0);
-      setTimeout(() => inputRef.current?.focus(), 50);
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const timer = setTimeout(() => inputRef.current?.focus(), 50);
+    return () => {
+      clearTimeout(timer);
+      document.body.style.overflow = prevOverflow;
+    };
   }, [isOpen]);
 
   // Arrow key navigation inside palette
@@ -248,7 +268,7 @@ const CommandPalette = () => {
       {/* Floating Trigger Button (Bottom-Left on Desktop, Clean Badge on Mobile) */}
       <div className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40">
         <button
-          onClick={() => setIsOpen(true)}
+          onClick={openPalette}
           aria-label="Open Command Palette (Ctrl+K)"
           className="group flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#0d081f]/90 hover:bg-[#1a1338] border border-purple-500/30 hover:border-purple-400 text-xs sm:text-sm text-gray-300 hover:text-white shadow-lg shadow-purple-500/20 backdrop-blur-md transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
         >
@@ -263,7 +283,7 @@ const CommandPalette = () => {
       {/* Modal Backdrop & Palette Window */}
       {isOpen && (
         <div
-          onClick={() => setIsOpen(false)}
+          onClick={closePalette}
           className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/75 backdrop-blur-sm transition-all"
         >
           <div
