@@ -92,9 +92,21 @@ const Work = () => {
       <div className="flex justify-center items-center gap-3 mb-12 flex-wrap">
         {[
           { label: "All Projects", value: "all", count: projects.length },
-          { label: "🤖 AI & Full-Stack", value: "ai", count: 1 },
-          { label: "🍿 Full-Stack & Redux", value: "fullstack", count: 1 },
-          { label: "🥗 Responsive Frontend", value: "frontend", count: 1 },
+          {
+            label: "🤖 AI & Full-Stack",
+            value: "ai",
+            count: projects.filter((p) => p.category === "ai").length,
+          },
+          {
+            label: "🍿 Full-Stack & Redux",
+            value: "fullstack",
+            count: projects.filter((p) => p.category === "fullstack").length,
+          },
+          {
+            label: "🥗 Responsive Frontend",
+            value: "frontend",
+            count: projects.filter((p) => p.category === "frontend").length,
+          },
         ].map((tab) => (
           <button
             key={tab.value}
@@ -111,7 +123,7 @@ const Work = () => {
       </div>
 
       {/* Projects Grid */}
-      <div className="grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-8 grid-cols-1 md:grid-cols-2">
         {filteredProjects.map((project) => (
           <Tilt
             key={project.id}

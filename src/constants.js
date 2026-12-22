@@ -36,6 +36,7 @@ import choukseyLogo from './assets/education_logo/chouksey_logo.png';
 import bharatmataLogo from './assets/education_logo/bharatmata_logo.svg';
 
 // Project Section Logo's
+import auraLogo from './assets/work_logo/aura.webp';
 import csprepLogo from './assets/work_logo/cs_prep.webp';
 import popcornplayLogo from './assets/work_logo/popcornplay.webp';
 import nutriplateLogo from './assets/work_logo/nutriplate.webp';
@@ -216,6 +217,28 @@ export const experiences = [
 ];
 
 export const projects = [
+  {
+    id: 3,
+    title: "AURA",
+    category: "ai",
+    subtitle: "AI-Powered Wealth Intelligence Platform",
+    description:
+      "A responsive full-stack financial web application featuring interactive cash-flow charts, budget gauges, transaction search/filtering, CSV export, and client-side image optimization. Integrated Gemini-powered conversational financial guidance and 50/30/20 budget recommendations grounded in the user's ledger. Implemented multi-tenant Supabase JWT authentication, password-strength telemetry, a Vercel edge reverse proxy, and authored 54 Playwright E2E tests across desktop and mobile viewports.",
+    image: auraLogo,
+    year: "2026",
+    tags: [
+      "React 18",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Supabase",
+      "Chart.js",
+      "Playwright",
+      "Gemini API",
+    ],
+    github: "https://github.com/ankitjha93/expense-tracker_fullstack",
+    webapp: "https://expense-tracker-fullstack-mu.vercel.app/",
+  },
   {
     id: 0,
     title: "PrepSmart AI",

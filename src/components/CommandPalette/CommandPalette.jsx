@@ -66,7 +66,7 @@ const CommandPalette = () => {
       id: "nav-projects",
       category: "Navigation",
       title: "Featured Projects",
-      subtitle: "NutriPlate, CS Prep, PopcornPlay and more",
+      subtitle: "AURA, PrepSmart AI, PopcornPlay, NutriPlate",
       icon: <FiBookOpen className="text-emerald-400" />,
       run: () => scrollToSection("work"),
     },
