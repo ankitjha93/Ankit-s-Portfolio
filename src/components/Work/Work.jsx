@@ -132,6 +132,7 @@ const Work = () => {
                     <img
                       src={project.image}
                       alt={project.title}
+                      loading="lazy"
                       className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0f0c29] via-transparent to-transparent opacity-80" />
@@ -199,16 +200,18 @@ const Work = () => {
                     <FaGithub className="text-sm" />
                     <span>Code</span>
                   </a>
-                  <a
-                    href={project.webapp}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title="Open Live Application"
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white transition-all text-xs font-semibold shadow-md shadow-purple-500/20"
-                  >
-                    <span>Live Demo</span>
-                    <FiExternalLink className="text-sm" />
-                  </a>
+                  {project.webapp && project.webapp !== project.github && (
+                    <a
+                      href={project.webapp}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Open Live Application"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white transition-all text-xs font-semibold shadow-md shadow-purple-500/20"
+                    >
+                      <span>Live Demo</span>
+                      <FiExternalLink className="text-sm" />
+                    </a>
+                  )}
                 </div>
               </div>
             </SpotlightCard>
@@ -307,15 +310,17 @@ const Work = () => {
                   <FaGithub className="text-base" />
                   <span>View Repository</span>
                 </a>
-                <a
-                  href={selectedProject.webapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 bg-gradient-to-r from-purple-600 via-pink-600 to-indigo-600 hover:from-purple-500 hover:via-pink-500 hover:to-indigo-500 text-white py-3 rounded-xl text-sm font-semibold text-center transition-all inline-flex items-center justify-center gap-2 shadow-lg shadow-purple-500/30"
-                >
-                  <span>Launch Live App</span>
-                  <FiExternalLink className="text-base" />
-                </a>
+                {selectedProject.webapp && selectedProject.webapp !== selectedProject.github && (
+                  <a
+                    href={selectedProject.webapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 bg-gradient-to-r from-purple-600 via-pink-600 to-indigo-600 hover:from-purple-500 hover:via-pink-500 hover:to-indigo-500 text-white py-3 rounded-xl text-sm font-semibold text-center transition-all inline-flex items-center justify-center gap-2 shadow-lg shadow-purple-500/30"
+                  >
+                    <span>Launch Live App</span>
+                    <FiExternalLink className="text-base" />
+                  </a>
+                )}
               </div>
             </div>
           </div>

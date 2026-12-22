@@ -25,8 +25,7 @@ const CommandPalette = () => {
   const [copiedItem, setCopiedItem] = useState(null);
   const inputRef = useRef(null);
 
-  const resumeUrl =
-    "https://drive.google.com/file/d/1C74o45TgUVoAAQ2Nd9Jf6N-kifMP7qGy/view?usp=sharing";
+  const resumeUrl = personalInfo.resume;
 
   // Actions list
   const actions = [

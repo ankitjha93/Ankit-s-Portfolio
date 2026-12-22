@@ -9,8 +9,7 @@ const Navbar = () => {
   const [activeSection, setActiveSection] = useState("about");
   const [isScrolled, setIsScrolled] = useState(false);
 
-  const resumeUrl =
-    "https://drive.google.com/file/d/1C74o45TgUVoAAQ2Nd9Jf6N-kifMP7qGy/view?usp=sharing";
+  const resumeUrl = personalInfo.resume;
 
   // Dynamic ScrollSpy to detect active section in real-time
   useEffect(() => {
@@ -21,6 +20,7 @@ const Navbar = () => {
         "about",
         "skills",
         "experience",
+        "why-hire-me",
         "work",
         "coding-stats",
         "achievements",

@@ -68,8 +68,7 @@ const TypingEffect = ({
 };
 
 const About = () => {
-  const resumeUrl =
-    "https://drive.google.com/file/d/1C74o45TgUVoAAQ2Nd9Jf6N-kifMP7qGy/view?usp=sharing";
+  const resumeUrl = personalInfo.resume;
 
   return (
     <section

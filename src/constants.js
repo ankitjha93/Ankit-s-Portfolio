@@ -36,9 +36,9 @@ import choukseyLogo from './assets/education_logo/chouksey_logo.png';
 import bharatmataLogo from './assets/education_logo/bharatmata_logo.svg';
 
 // Project Section Logo's
-import csprepLogo from './assets/work_logo/cs_prep.png';
-import popcornplayLogo from './assets/work_logo/popcornplay.png';
-import nutriplateLogo from './assets/work_logo/nutriplate.png';
+import csprepLogo from './assets/work_logo/cs_prep.webp';
+import popcornplayLogo from './assets/work_logo/popcornplay.webp';
+import nutriplateLogo from './assets/work_logo/nutriplate.webp';
 
 export const personalInfo = {
   name: "Ankit Jha",
@@ -49,6 +49,9 @@ export const personalInfo = {
   linkedin: "https://linkedin.com/in/ankit-jha-93-",
   github: "https://github.com/ankitjha93",
   leetcode: "https://leetcode.com/u/ankitjha93",
+  gfg: "https://www.geeksforgeeks.org/user/ankitjha93/",
+  resume:
+    "https://drive.google.com/file/d/1C74o45TgUVoAAQ2Nd9Jf6N-kifMP7qGy/view?usp=sharing",
   summary:
     "Full Stack Developer skilled in React.js, Next.js, and Node.js, building scalable AI-driven web applications. Experienced in REST APIs, authentication, and modern frontend architectures with a focus on performance, scalability, and user experience.",
   typingRoles: [

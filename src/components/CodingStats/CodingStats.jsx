@@ -228,7 +228,7 @@ const CodingStats = () => {
             </div>
 
             <a
-              href={personalInfo.leetcode}
+              href={personalInfo.gfg}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 mt-4 w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 transition-all duration-300 shadow-md hover:shadow-emerald-500/30"
