@@ -13,8 +13,20 @@ import {
   FiShield,
   FiZap,
   FiDatabase,
+  FiCheckCircle,
 } from "react-icons/fi";
-import { SiDocker, SiRedis, SiPrisma, SiNx } from "react-icons/si";
+import {
+  SiDocker,
+  SiRedis,
+  SiPrisma,
+  SiNx,
+  SiNestjs,
+  SiRabbitmq,
+  SiDrizzle,
+  SiSupabase,
+  SiChartdotjs,
+  SiStyledcomponents,
+} from "react-icons/si";
 
 // Spotlight card with subtle cursor glow
 const SpotlightCard = ({ children, className = "" }) => {
@@ -66,6 +78,27 @@ const Skills = () => {
     }
     if (skill.iconName === "SiNx") {
       return <SiNx className="text-2xl sm:text-3xl text-[#38bdf8] shrink-0" />;
+    }
+    if (skill.iconName === "SiNestjs") {
+      return <SiNestjs className="text-2xl sm:text-3xl text-[#E0234E] shrink-0" />;
+    }
+    if (skill.iconName === "SiRabbitmq") {
+      return <SiRabbitmq className="text-2xl sm:text-3xl text-[#FF6600] shrink-0" />;
+    }
+    if (skill.iconName === "SiDrizzle") {
+      return <SiDrizzle className="text-2xl sm:text-3xl text-[#C5F74F] shrink-0" />;
+    }
+    if (skill.iconName === "SiSupabase") {
+      return <SiSupabase className="text-2xl sm:text-3xl text-[#3ECF8E] shrink-0" />;
+    }
+    if (skill.iconName === "SiChartdotjs") {
+      return <SiChartdotjs className="text-2xl sm:text-3xl text-[#FF6384] shrink-0" />;
+    }
+    if (skill.iconName === "SiStyledcomponents") {
+      return <SiStyledcomponents className="text-2xl sm:text-3xl text-[#DB7093] shrink-0" />;
+    }
+    if (skill.iconName === "Playwright") {
+      return <FiCheckCircle className="text-2xl sm:text-3xl text-[#2EAD33] shrink-0" />;
     }
     if (skill.logo) {
       return (
