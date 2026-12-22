@@ -49,7 +49,7 @@ export const personalInfo = {
   linkedin: "https://linkedin.com/in/ankit-jha-93-",
   github: "https://github.com/ankitjha93",
   leetcode: "https://leetcode.com/u/ankitjha93",
-  gfg: "https://www.geeksforgeeks.org/user/ankitjha93/",
+  gfg: "https://www.geeksforgeeks.org/profile/ankitjha93",
   resume:
     "https://drive.google.com/file/d/1C74o45TgUVoAAQ2Nd9Jf6N-kifMP7qGy/view?usp=sharing",
   summary:
@@ -220,7 +220,7 @@ export const projects = [
     year: "2024",
     tags: ["Next.js", "React.js", "Node.js", "Drizzle ORM", "Gemini AI", "Clerk", "PostgreSQL"],
     github: "https://github.com/ankitjha93/PrepSmart-AI-2.0",
-    webapp: "https://github.com/ankitjha93/PrepSmart-AI-2.0",
+    webapp: "https://prepsmart-ai-jade.vercel.app/",
   },
   {
     id: 1,
