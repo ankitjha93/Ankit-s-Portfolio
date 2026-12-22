@@ -31,7 +31,7 @@ const SpotlightCard = ({ children, className = "" }) => {
           background: `radial-gradient(400px circle at ${mousePos.x}px ${mousePos.y}px, rgba(168, 85, 247, 0.2), transparent 70%)`,
         }}
       />
-      <div className="relative z-10 h-full flex flex-col justify-between p-6 sm:p-7">
+      <div className="relative z-10 h-full flex flex-col justify-between p-4 sm:p-7">
         {children}
       </div>
     </div>
@@ -46,7 +46,7 @@ const Experience = () => {
     >
       {/* Section Title */}
       <div className="text-center mb-16">
-        <h2 className="text-4xl font-bold text-white tracking-wide">EXPERIENCE</h2>
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-wide">EXPERIENCE</h2>
         <div className="w-32 h-1 bg-purple-500 mx-auto mt-4"></div>
         <p className="text-gray-400 mt-4 text-lg font-semibold max-w-2xl mx-auto">
           Professional engineering roles, leadership responsibilities, and impactful software development internships
@@ -55,8 +55,8 @@ const Experience = () => {
 
       {/* Experience Timeline */}
       <div className="relative">
-        {/* Vertical Center Line (Left-6 on mobile, Center on desktop) */}
-        <div className="absolute left-6 sm:left-1/2 transform -translate-x-1/2 w-1 bg-gradient-to-b from-purple-500 via-pink-500 to-indigo-500/40 h-full rounded-full shadow-[0_0_8px_#a855f7]"></div>
+        {/* Vertical Center Line (Left-5 on mobile, Center on desktop) */}
+        <div className="absolute left-5 sm:left-1/2 transform -translate-x-1/2 w-1 bg-gradient-to-b from-purple-500 via-pink-500 to-indigo-500/40 h-full rounded-full shadow-[0_0_8px_#a855f7]"></div>
 
         {/* Experience Entries */}
         {experiences.map((experience, index) => (
@@ -67,7 +67,7 @@ const Experience = () => {
             }`}
           >
             {/* Timeline Circle */}
-            <div className="absolute left-6 sm:left-1/2 transform -translate-x-1/2 bg-[#0d081f] border-4 border-[#8245ec] w-12 h-12 sm:w-16 sm:h-16 rounded-full flex justify-center items-center z-10 overflow-hidden p-1.5 shadow-lg shadow-purple-500/30">
+            <div className="absolute left-5 sm:left-1/2 transform -translate-x-1/2 bg-[#0d081f] border-4 border-[#8245ec] w-10 h-10 sm:w-16 sm:h-16 rounded-full flex justify-center items-center z-10 overflow-hidden p-1.5 shadow-lg shadow-purple-500/30">
               <img
                 src={experience.img}
                 alt={experience.company}
@@ -79,7 +79,7 @@ const Experience = () => {
             </div>
 
             {/* Content Section with Parallax Tilt & Spotlight */}
-            <div className="w-full pl-14 sm:pl-0 sm:w-[calc(50%-2rem)] md:w-[calc(50%-2.5rem)]">
+            <div className="w-full pl-12 sm:pl-0 sm:w-[calc(50%-2rem)] md:w-[calc(50%-2.5rem)]">
               <Tilt
                 tiltMaxAngleX={8}
                 tiltMaxAngleY={8}
@@ -92,7 +92,7 @@ const Experience = () => {
                     {/* Header: Company Logo, Role, Badge */}
                     <div className="flex items-start justify-between gap-4 mb-4 flex-wrap">
                       <div className="flex items-center gap-3.5">
-                        <div className="w-14 h-14 bg-[#0d081f] border border-purple-500/30 rounded-xl overflow-hidden shrink-0 p-1 flex items-center justify-center group-hover:scale-105 transition-transform shadow-md">
+                        <div className="w-11 h-11 sm:w-14 sm:h-14 bg-[#0d081f] border border-purple-500/30 rounded-xl overflow-hidden shrink-0 p-1 flex items-center justify-center group-hover:scale-105 transition-transform shadow-md">
                           <img
                             src={experience.img}
                             alt={experience.company}

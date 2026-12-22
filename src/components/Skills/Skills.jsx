@@ -287,7 +287,7 @@ const Skills = () => {
           {filteredCategories.map((category) => (
             <SpotlightCard
               key={category.id}
-              className="bg-[#0b081a]/90 backdrop-blur-md rounded-2xl border border-purple-500/25 p-6 sm:p-7 shadow-[0_0_25px_rgba(130,69,236,0.18)] hover:border-purple-500/50 transition-all duration-300 flex flex-col justify-between"
+              className="bg-[#0b081a]/90 backdrop-blur-md rounded-2xl border border-purple-500/25 p-4 sm:p-7 shadow-[0_0_25px_rgba(130,69,236,0.18)] hover:border-purple-500/50 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 {/* Category Header */}
@@ -313,7 +313,7 @@ const Skills = () => {
                 <div className="w-full h-px bg-gradient-to-r from-purple-500/30 via-pink-500/20 to-transparent my-4" />
 
                 {/* Skill Items Grid */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 min-[380px]:grid-cols-2 sm:grid-cols-3 gap-3">
                   {category.skills.map((skill) => (
                     <Tilt
                       key={skill.name}

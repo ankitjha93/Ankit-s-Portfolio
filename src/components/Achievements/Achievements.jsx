@@ -79,7 +79,7 @@ const Achievements = () => {
     >
       {/* Section Title */}
       <div className="text-center mb-12">
-        <h2 className="text-4xl font-bold text-white tracking-wide">
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-wide">
           ACHIEVEMENTS & CERTIFICATIONS
         </h2>
         <div className="w-32 h-1 bg-purple-500 mx-auto mt-4"></div>

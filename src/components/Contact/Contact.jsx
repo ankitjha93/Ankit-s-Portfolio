@@ -102,7 +102,7 @@ const Contact = () => {
 
       {/* Section Title */}
       <div className="text-center mb-16">
-        <h2 className="text-4xl font-bold text-white tracking-wide">GET IN TOUCH</h2>
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-wide">GET IN TOUCH</h2>
         <div className="w-32 h-1 bg-purple-500 mx-auto mt-4"></div>
         <p className="text-gray-400 mt-4 text-lg font-semibold max-w-2xl mx-auto">
           Have an exciting project, career opportunity, or idea? Let's connect and build something extraordinary!
@@ -219,7 +219,7 @@ const Contact = () => {
         </div>
 
         {/* Right Column: Contact Message Form */}
-        <div className="lg:col-span-7 bg-gradient-to-b from-[#0f0c29]/95 to-[#19133b]/95 p-7 sm:p-9 rounded-2xl shadow-2xl border border-purple-500/30 backdrop-blur-md">
+        <div className="lg:col-span-7 bg-gradient-to-b from-[#0f0c29]/95 to-[#19133b]/95 p-5 sm:p-9 rounded-2xl shadow-2xl border border-purple-500/30 backdrop-blur-md">
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-2xl font-bold text-white">
               Send a Direct Message <span className="ml-1">🚀</span>

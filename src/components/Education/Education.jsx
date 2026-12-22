@@ -9,7 +9,7 @@ const Education = () => {
     >
       {/* Section Title */}
       <div className="text-center mb-16">
-        <h2 className="text-4xl font-bold text-white tracking-wide">EDUCATION</h2>
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-wide">EDUCATION</h2>
         <div className="w-32 h-1 bg-purple-500 mx-auto mt-4"></div>
         <p className="text-gray-400 mt-4 text-lg font-semibold max-w-2xl mx-auto">
           Academic foundation and milestones demonstrating consistent problem-solving discipline and excellence
@@ -18,8 +18,8 @@ const Education = () => {
 
       {/* Education Timeline */}
       <div className="relative">
-        {/* Vertical Center Line (Left-6 on mobile, Center on desktop) */}
-        <div className="absolute left-6 sm:left-1/2 transform -translate-x-1/2 w-1 bg-gradient-to-b from-purple-500 via-pink-500 to-indigo-500/40 h-full rounded-full shadow-[0_0_8px_#a855f7]"></div>
+        {/* Vertical Center Line (Left-5 on mobile, Center on desktop) */}
+        <div className="absolute left-5 sm:left-1/2 transform -translate-x-1/2 w-1 bg-gradient-to-b from-purple-500 via-pink-500 to-indigo-500/40 h-full rounded-full shadow-[0_0_8px_#a855f7]"></div>
 
         {/* Education Entries */}
         {education.map((edu, index) => (
@@ -30,7 +30,7 @@ const Education = () => {
             }`}
           >
             {/* Timeline Circle */}
-            <div className="absolute left-6 sm:left-1/2 transform -translate-x-1/2 bg-[#0d081f] border-4 border-[#8245ec] w-12 h-12 sm:w-16 sm:h-16 rounded-full flex justify-center items-center z-10 overflow-hidden p-1 shadow-lg shadow-purple-500/30">
+            <div className="absolute left-5 sm:left-1/2 transform -translate-x-1/2 bg-[#0d081f] border-4 border-[#8245ec] w-10 h-10 sm:w-16 sm:h-16 rounded-full flex justify-center items-center z-10 overflow-hidden p-1 shadow-lg shadow-purple-500/30">
               <img
                 src={edu.img}
                 alt={edu.school}
@@ -40,13 +40,13 @@ const Education = () => {
 
             {/* Content Card */}
             <div
-              className={`w-full pl-14 sm:pl-0 sm:w-[calc(50%-2rem)] md:w-[calc(50%-2.5rem)]`}
+              className={`w-full pl-12 sm:pl-0 sm:w-[calc(50%-2rem)] md:w-[calc(50%-2.5rem)]`}
             >
-              <div className="p-6 sm:p-7 rounded-2xl shadow-2xl border border-purple-500/30 bg-gradient-to-b from-[#0f0c29]/95 to-[#171233]/95 backdrop-blur-md shadow-[0_0_25px_1px_rgba(130,69,236,0.25)] transform transition-all duration-300 hover:scale-[1.02] hover:border-purple-400 hover:shadow-purple-500/30 group">
+              <div className="p-4 sm:p-7 rounded-2xl shadow-2xl border border-purple-500/30 bg-gradient-to-b from-[#0f0c29]/95 to-[#171233]/95 backdrop-blur-md shadow-[0_0_25px_1px_rgba(130,69,236,0.25)] transform transition-all duration-300 hover:scale-[1.02] hover:border-purple-400 hover:shadow-purple-500/30 group">
               {/* Flex container for image and text */}
-              <div className="flex items-start space-x-4">
+              <div className="flex items-start space-x-3 sm:space-x-4">
                 {/* School Logo */}
-                <div className="w-16 h-16 sm:w-18 sm:h-18 bg-[#0d081f] border border-purple-500/30 rounded-xl overflow-hidden shrink-0 p-1 flex items-center justify-center group-hover:scale-105 transition-transform">
+                <div className="w-12 h-12 sm:w-16 sm:h-16 bg-[#0d081f] border border-purple-500/30 rounded-xl overflow-hidden shrink-0 p-1 flex items-center justify-center group-hover:scale-105 transition-transform">
                   <img
                     src={edu.img}
                     alt={edu.school}

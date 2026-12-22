@@ -195,7 +195,7 @@ const Navbar = () => {
       {/* Mobile Menu Dropdown Drawer */}
       {isOpen && (
         <div className="lg:hidden px-4 pt-2 pb-4">
-          <div className="bg-[#0b081a]/95 backdrop-blur-2xl border border-purple-500/30 rounded-2xl shadow-[0_10px_35px_rgba(0,0,0,0.8)] p-5">
+          <div className="bg-[#0b081a]/95 backdrop-blur-2xl border border-purple-500/30 rounded-2xl shadow-[0_10px_35px_rgba(0,0,0,0.8)] p-5 max-h-[calc(100vh-5.5rem)] overflow-y-auto">
             <nav className="flex flex-col space-y-1.5">
               {menuItems.map((item) => {
                 const isActive = activeSection === item.id;

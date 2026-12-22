@@ -274,11 +274,11 @@ const CommandPalette = () => {
       {isOpen && (
         <div
           onClick={closePalette}
-          className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/75 backdrop-blur-sm transition-all"
+          className="fixed inset-0 z-50 flex items-start justify-center pt-6 sm:pt-24 px-4 bg-black/75 backdrop-blur-sm transition-all"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl bg-[#09061a]/95 border border-purple-500/35 rounded-2xl shadow-[0_20px_70px_rgba(0,0,0,0.85)] backdrop-blur-2xl overflow-hidden flex flex-col max-h-[75vh] animate-in fade-in zoom-in-95 duration-200"
+            className="w-full max-w-xl bg-[#09061a]/95 border border-purple-500/35 rounded-2xl shadow-[0_20px_70px_rgba(0,0,0,0.85)] backdrop-blur-2xl overflow-hidden flex flex-col max-h-[85vh] sm:max-h-[75vh] animate-in fade-in zoom-in-95 duration-200"
           >
             {/* Input Header */}
             <div className="flex items-center px-4 py-3.5 border-b border-purple-500/20 gap-3">

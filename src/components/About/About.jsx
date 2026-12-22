@@ -99,7 +99,7 @@ const About = () => {
           </h1>
 
           {/* Skills Heading with Dynamic Typing Effect */}
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold mb-6 text-gray-300 leading-snug min-h-[40px] flex flex-wrap items-center justify-center lg:justify-start gap-1.5">
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold mb-6 text-gray-300 leading-snug min-h-[56px] sm:min-h-[40px] flex flex-wrap items-center justify-center lg:justify-start gap-1.5">
             <span>I am a</span>
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-indigo-300 font-bold">
               <TypingEffect
@@ -228,7 +228,7 @@ const About = () => {
             </Tilt>
 
             {/* Floating Orbital Badge 1: Top-Left (LeetCode) */}
-            <div className="absolute -top-3 -left-4 sm:-left-8 bg-[#0f0b24]/90 border border-amber-500/40 rounded-2xl p-2.5 sm:p-3 shadow-[0_0_20px_rgba(245,158,11,0.25)] backdrop-blur-md flex items-center gap-2.5 transition-transform duration-300 hover:scale-105">
+            <div className="absolute -top-2 -left-2 sm:-top-3 sm:-left-8 bg-[#0f0b24]/90 border border-amber-500/40 rounded-2xl p-2.5 sm:p-3 shadow-[0_0_20px_rgba(245,158,11,0.25)] backdrop-blur-md flex items-center gap-2.5 transition-transform duration-300 hover:scale-105">
               <div className="p-2 rounded-xl bg-amber-950/70 border border-amber-500/30">
                 <SiLeetcode className="text-amber-400 text-lg sm:text-xl" />
               </div>
@@ -239,7 +239,7 @@ const About = () => {
             </div>
 
             {/* Floating Orbital Badge 2: Bottom-Right (GBJ Buzz Role) */}
-            <div className="absolute -bottom-3 -right-4 sm:-right-8 bg-[#0f0b24]/90 border border-purple-500/40 rounded-2xl p-2.5 sm:p-3 shadow-[0_0_20px_rgba(130,69,236,0.3)] backdrop-blur-md flex items-center gap-2.5 transition-transform duration-300 hover:scale-105">
+            <div className="absolute -bottom-2 -right-2 sm:-bottom-3 sm:-right-8 bg-[#0f0b24]/90 border border-purple-500/40 rounded-2xl p-2.5 sm:p-3 shadow-[0_0_20px_rgba(130,69,236,0.3)] backdrop-blur-md flex items-center gap-2.5 transition-transform duration-300 hover:scale-105">
               <div className="p-2 rounded-xl bg-purple-950/70 border border-purple-500/30">
                 <FiBriefcase className="text-purple-400 text-lg sm:text-xl" />
               </div>
@@ -266,7 +266,7 @@ const About = () => {
       {/* Hero Metrics Strip */}
       <div className="mt-16 pt-8 border-t border-purple-500/20 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
         <div className="p-4 sm:p-5 rounded-2xl bg-[#0f0b24]/70 border border-purple-500/20 text-center hover:border-purple-500/50 transition-colors backdrop-blur-md">
-          <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">
+          <div className="text-xl sm:text-3xl lg:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">
             300+
           </div>
           <div className="text-xs sm:text-sm text-gray-300 font-semibold mt-1">DSA Problems Solved</div>
@@ -274,7 +274,7 @@ const About = () => {
         </div>
 
         <div className="p-4 sm:p-5 rounded-2xl bg-[#0f0b24]/70 border border-purple-500/20 text-center hover:border-purple-500/50 transition-colors backdrop-blur-md">
-          <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-indigo-400">
+          <div className="text-xl sm:text-3xl lg:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-indigo-400">
             10+
           </div>
           <div className="text-xs sm:text-sm text-gray-300 font-semibold mt-1">Full-Stack Projects</div>
@@ -282,7 +282,7 @@ const About = () => {
         </div>
 
         <div className="p-4 sm:p-5 rounded-2xl bg-[#0f0b24]/70 border border-purple-500/20 text-center hover:border-purple-500/50 transition-colors backdrop-blur-md">
-          <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-blue-400">
+          <div className="text-xl sm:text-3xl lg:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-blue-400">
             100/100
           </div>
           <div className="text-xs sm:text-sm text-gray-300 font-semibold mt-1">Mathematics Merit</div>
@@ -290,7 +290,7 @@ const About = () => {
         </div>
 
         <div className="p-4 sm:p-5 rounded-2xl bg-[#0f0b24]/70 border border-purple-500/20 text-center hover:border-purple-500/50 transition-colors backdrop-blur-md">
-          <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-400">
+          <div className="text-xl sm:text-3xl lg:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-400">
             8.78
           </div>
           <div className="text-xs sm:text-sm text-gray-300 font-semibold mt-1">B.Tech CGPA</div>

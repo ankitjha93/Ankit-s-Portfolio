@@ -81,7 +81,7 @@ const Work = () => {
     >
       {/* Section Title */}
       <div className="text-center mb-12">
-        <h2 className="text-4xl font-bold text-white tracking-wide">FEATURED PROJECTS</h2>
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-wide">FEATURED PROJECTS</h2>
         <div className="w-32 h-1 bg-purple-500 mx-auto mt-4"></div>
         <p className="text-gray-400 mt-4 text-lg font-semibold max-w-2xl mx-auto">
           Production-grade applications showcasing full-stack engineering, AI integrations, and responsive architectures
@@ -259,13 +259,13 @@ const Work = () => {
             </div>
 
             {/* Scrollable Modal Content */}
-            <div className="overflow-y-auto p-6 sm:p-8 space-y-6">
+            <div className="overflow-y-auto p-4 sm:p-8 space-y-6">
               {/* Image Preview */}
               <div className="w-full overflow-hidden rounded-xl border border-purple-500/30 shadow-xl bg-black">
                 <img
                   src={selectedProject.image}
                   alt={selectedProject.title}
-                  className="w-full max-h-80 object-cover"
+                  className="w-full max-h-52 sm:max-h-80 object-cover"
                 />
               </div>
 
